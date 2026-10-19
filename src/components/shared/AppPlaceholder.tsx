@@ -17,3 +17,4 @@ export default function AppPlaceholder({ title, plan }: { title: string; plan: s
     </div>
   );
 }
+
