@@ -1,0 +1,12 @@
+/* Global CSS entry. Order matters:
+   1. tokens  – colours, shadows, fonts as CSS variables (day + night)
+   2. base    – element reset (Tailwind preflight is off)
+   3. three   – 3D stage skies
+   4. Tailwind utilities last, so they always win. */
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+@import '../styles/three.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

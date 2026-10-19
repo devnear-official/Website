@@ -1,0 +1,38 @@
+/* DevNear design tokens. Day = :root, Night = :root[data-mode="night"] (set by src/lib/mode.ts).
+   Tailwind colours point at these variables (tailwind.config.ts), so every utility switches automatically. */
+:root{
+  color-scheme: light;
+  --bg:#FBFBF7; --band:#F2F5EC; --surface:#FFFFFF; --surface-2:#F6F8F2; --surface-3:#ECF0E5;
+  --line:#E3E7DC; --line-2:#CFD6C6;
+  --ink:#15201A; --body:#454F48; --muted:#646E66;
+  --gold:#FFB627; --gold-deep:#C47E06; --gold-ink:#1E1404; --gold-soft:#FFF2D4; --gold-text:#9A6100;
+  --grass:#23894D; --grass-soft:#E3F2E8; --grass-ink:#1B6B3C;
+  --clay:#D4522E; --clay-soft:#FBE7E0; --clay-text:#B5401F;
+  --sheen:rgba(255,255,255,0);
+  --hl: inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow: 0 1px 2px rgba(21,32,26,.05), 0 16px 38px -20px rgba(21,32,26,.25);
+  --shadow-lg: 0 2px 6px rgba(21,32,26,.05), 0 36px 70px -30px rgba(21,32,26,.38);
+  --hero-glow: radial-gradient(55% 70% at 85% 10%, rgba(255,182,39,.20), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(35,137,77,.10), transparent 70%);
+  --f-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Figtree','Segoe UI',system-ui,sans-serif;
+  --f-game:'Lilita One','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+  --f-hand:'Caveat','Segoe Print',cursive;
+}
+:root[data-mode="night"]{
+  color-scheme: dark;
+  --bg:#0A0E1A; --band:#0E1322; --surface:#131A2B; --surface-2:#182034; --surface-3:#1F283E;
+  --line:#232C42; --line-2:#323D58;
+  --ink:#F5F2E9; --body:#C8CCD6; --muted:#959CAE;
+  --gold:#FFC247; --gold-deep:#D08F12; --gold-ink:#1E1404; --gold-soft:rgba(255,194,71,.13); --gold-text:#FFCB63;
+  --grass:#4CC982; --grass-soft:rgba(76,201,130,.13); --grass-ink:#7EDDA6;
+  --clay:#FF7A57; --clay-soft:rgba(255,122,87,.13); --clay-text:#FF9474;
+  --sheen:rgba(255,255,255,.035);
+  --hl: inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 18px 40px -22px rgba(0,0,0,.7);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,.35), 0 40px 80px -30px rgba(0,0,0,.8);
+  --hero-glow: radial-gradient(55% 70% at 85% 10%, rgba(120,110,255,.16), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(255,194,71,.08), transparent 70%);
+}
+/* Terminal panel tokens + mono font (used by the Tailwind navbar) */
+:root{ --term:#101814; --term-2:#17221C; --term-line:#2A3A31; --term-text:#D6E4DA; --term-dim:#7F9487; --f-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; }
+:root[data-mode="night"]{ --term:#070B14; --term-2:#0E1424; --term-line:#232C42; --term-text:#D9DEEA; --term-dim:#8590A8; }
+
