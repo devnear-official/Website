@@ -7,6 +7,8 @@
 //   finder_plan_click       { problem, pick }
 //   finder_tool_click       { tool }
 //   finder_wall_pause       { paused }
+//   toolbox_tab             { tab }
+//   toolbox_toggle          { tool, on, how: press | arrow | close }
 
 type Props = Record<string, string | number | boolean | undefined>;
 

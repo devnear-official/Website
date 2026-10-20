@@ -2,6 +2,7 @@ import Hero from '@/features/home/sections/Hero';
 import Stats from '@/features/home/sections/Stats';
 import TrustProof from '@/features/home/sections/TrustProof';
 import ProblemSolutionFinder from '@/features/home/sections/ProblemSolutionFinder';
+import PowerfulTools from '@/features/home/sections/PowerfulTools';
 import Services from '@/features/home/sections/Services';
 import FeaturedWork from '@/features/home/sections/FeaturedWork';
 import WhyDevNear from '@/features/home/sections/WhyDevNear';
@@ -26,6 +27,7 @@ export default function HomePage() {
         <Stats /> {/* 3 */}
         <TrustProof /> {/* 4 */}
         <ProblemSolutionFinder /> {/* 5 */}
+        <PowerfulTools /> {/* 5b */}
         <Services /> {/* 6 */}
         <FeaturedWork /> {/* 7 */}
         <WhyDevNear /> {/* 8 */}
