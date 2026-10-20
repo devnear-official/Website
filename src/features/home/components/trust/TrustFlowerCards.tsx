@@ -78,10 +78,10 @@ export default function TrustFlowerCards() {
         })}
       </ul>
 
-      {/* the seal in the middle: holds the four petals together, steps back when they open */}
+      {/* the DevNear seal in the middle: always visible; the leaves open around it */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 z-[2] flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-solid border-line bg-bg shadow-soft transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(.2,.7,.2,1)] group-data-[open=true]:scale-75 group-data-[open=true]:opacity-0 motion-reduce:transition-none max-sm:hidden"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-[2] flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-solid border-line bg-bg shadow-soft transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(.2,.7,.2,1)] group-data-[open=true]:scale-[0.92] group-data-[open=true]:shadow-lift motion-reduce:transition-none max-sm:h-[54px] max-sm:w-[54px]"
       >
         <svg width="34" height="20" viewBox="0 0 48 28" fill="none" className="text-ink max-sm:h-4 max-sm:w-7">
           <path d="M3 3h9a11 11 0 0 1 0 22H3z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
