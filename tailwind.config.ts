@@ -51,11 +51,22 @@ const config: Config = {
           '70%': { boxShadow: '0 0 0 7px rgba(34,197,94,0)' },
           '100%': { boxShadow: '0 0 0 0 rgba(34,197,94,0)' },
         },
+        'drift-up': { from: { transform: 'translateY(0)' }, to: { transform: 'translateY(-50%)' } },
+        'drift-down': { from: { transform: 'translateY(-50%)' }, to: { transform: 'translateY(0)' } },
+        'pulse-gold': {
+          '0%,100%': { boxShadow: '0 0 0 0 rgba(255,182,39,.55)' },
+          '50%': { boxShadow: '0 0 0 7px rgba(255,182,39,0)' },
+        },
+        'rise-in': { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'none' } },
       },
       animation: {
         marquee: 'marquee 38s linear infinite',
         blink: 'blink 1.05s steps(1) infinite',
         'pulse-dot': 'pulse-dot 2s infinite',
+        'drift-up': 'drift-up 72s linear infinite',
+        'drift-down': 'drift-down 84s linear infinite',
+        'pulse-gold': 'pulse-gold 1.8s infinite',
+        'rise-in': 'rise-in .5s cubic-bezier(.2,.7,.2,1) both',
       },
       backgroundImage: {
         scanlines: 'repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px)',

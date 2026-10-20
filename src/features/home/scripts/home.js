@@ -79,17 +79,8 @@ window.addEventListener('dn:pick',e=>{ const d=e.detail||{};
   const k=KINDS[d.kind]; if(k) givePlan(Object.assign({},k,{blocks:k.blocks.slice(),feats:k.feats.slice()})); });
 
 /* ================= PROBLEM → SOLUTION ================= */
-const SOL={fees:['Fee & payment system','Web app + SMS',['bKash and Nagad fee collection','Automatic receipts','Due reminders by SMS','Monthly collection report'],{idea:'Fee collection and receipts for my business',feats:['login','admin','payment','sms','reports'],where:'web'}],
-  orders:['Order management & online store','Website + admin',['One inbox for Facebook and web orders','bKash checkout','Courier booking and tracking','Stock that updates itself'],{idea:'Online orders and delivery for my shop',feats:['login','admin','payment','delivery','reports'],where:'web'}],
-  booking:['Online booking system','Website / PWA',['Booking calendar','SMS reminders before visits','Staff schedules','No-show tracking'],{idea:'Online appointment booking with SMS reminders',feats:['login','admin','booking','sms'],where:'web'}],
-  stock:['POS & inventory','Web app',['POS billing','Low-stock alerts','Branch-wise sales reports','Supplier list'],{idea:'Stock and sales management for my shop',feats:['login','admin','reports'],where:'web'}],
-  repeat:['AI & workflow automation','Add-on to your tools',['Chatbot for common questions','Automatic daily reports','Reminders that send themselves','Smart alerts for problems'],{idea:'Automate repetitive work with AI',feats:['login','admin','ai','reports'],where:'unsure'}],
-  idea:['MVP plan for your idea','Start small, then grow',['Requirement interview','Clickable prototype','Focused first version','Launch with real users'],{idea:'A new app idea I want to test',feats:['login','admin'],where:'unsure'}]};
-let curSol='fees';
-document.querySelectorAll('#probChips .ccopt').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('#probChips .ccopt').forEach(x=>x.setAttribute('aria-pressed',x===b)); curSol=b.dataset.p; const v=SOL[curSol];
-  document.getElementById('solName').textContent=v[0]; document.getElementById('solFit').textContent=v[1];
-  document.getElementById('solList').innerHTML=v[2].map(x=>li(x)).join(''); }));
-document.getElementById('solGo').addEventListener('click',()=>{ const p=SOL[curSol][3]; cc.prefill({idea:p.idea, feats:p.feats.slice(), where:p.where}); });
+// The finder (components/finder/SolutionFinder.tsx) fires "dn:solplan" with {idea, feats, where} when "Plan this solution" is clicked.
+window.addEventListener('dn:solplan',e=>{ const p=e.detail; if(p) cc.prefill({idea:p.idea, feats:p.feats.slice(), where:p.where}); });
 
 /* small form that used an inline onsubmit */
 document.querySelectorAll('form.ask').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
