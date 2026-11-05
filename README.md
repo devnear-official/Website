@@ -109,3 +109,4 @@ devnear/
 - Replace every placeholder in `src/config/site.ts` → `placeholdersToReplace` (`[YOUR NUMBER]`, `[PRICE]`, `[Client logo]`, `[Name]`, `[Photo]` …) and check that stats and case-study numbers are real.
 - Point the planner and contact form at `POST /api/inquiries` and `POST /api/contact`, then connect `src/lib/db` to send them to email/CRM.
 - Fill the inner pages (they show a "being designed" card with the planned sections).
+- Done
