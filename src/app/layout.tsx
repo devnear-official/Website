@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import IconSprite from '@/components/ui/IconSprite';
 import ModeController from '@/components/shared/ModeController';
@@ -22,14 +23,17 @@ export const viewport: Viewport = {
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Lilita+One&family=JetBrains+Mono:wght@500;600;700&family=Caveat:wght@600&family=Noto+Sans+Bengali:wght@600&display=swap';
 
-// Root layout: fonts, day/night (set before first paint, so no flash) and the icon sprite.
-// Page chrome (navbar, footer) lives in each route group's layout.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7644705301038439"
-     crossorigin="anonymous"></script>
+        
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7644705301038439"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS} />
