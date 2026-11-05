@@ -110,3 +110,4 @@ devnear/
 - Point the planner and contact form at `POST /api/inquiries` and `POST /api/contact`, then connect `src/lib/db` to send them to email/CRM.
 - Fill the inner pages (they show a "being designed" card with the planned sections).
 - Done
+- Done
