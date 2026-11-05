@@ -111,3 +111,4 @@ devnear/
 - Fill the inner pages (they show a "being designed" card with the planned sections).
 - Done
 - Done
+- Done
