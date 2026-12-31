@@ -33,7 +33,7 @@ export function Section({
 /** Centered-left section header with an optional element on the right. */
 export function Head({ eyebrow, title, lead, aside }: { eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+    <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-5">
       <div className="flex max-w-[640px] flex-col gap-3.5">
         <Eyebrow>{eyebrow}</Eyebrow>
         <H2>{title}</H2>

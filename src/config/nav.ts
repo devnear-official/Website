@@ -647,7 +647,7 @@ export const NAV_MENUS: NavMenu[] = [
         "s": "./contact",
         "items": [
           [
-            "hello@devnear.com",
+            "support@devnear.com",
             "/#start"
           ],
           [

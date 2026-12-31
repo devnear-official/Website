@@ -3,12 +3,12 @@
 // its step templates live in features/project-inquiry/planner-ui.js.
 
 import { BTN_ICON, Btn, Eyebrow, H2, Icon, Lead, SMALL, Section, Tile, WRAP, btnClass, cx, type Tone } from '@/components/ui';
-import { site } from '@/config/site';
+import { site, whatsappHref } from '@/config/site';
 
-const CONTACT: { icon: string; tone: Tone; label: string; value: string }[] = [
-  { icon: 'mail', tone: 'gold', label: 'Email', value: site.email },
-  { icon: 'wa', tone: 'grass', label: 'WhatsApp', value: site.whatsapp },
-  { icon: 'pin', tone: 'ink', label: 'Office', value: site.address },
+const CONTACT: { icon: string; tone: Tone; label: string; value: string; href: string; external?: boolean }[] = [
+  { icon: 'mail', tone: 'gold', label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'wa', tone: 'grass', label: 'WhatsApp', value: site.whatsapp, href: whatsappHref('Hi DevNear! I’d like to talk about a project.'), external: true },
+  { icon: 'pin', tone: 'ink', label: 'Office', value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`, external: true },
 ];
 
 export default function FinalCtaContact() {
@@ -41,16 +41,21 @@ export default function FinalCtaContact() {
           <Lead>Tell us what you’re trying to build. Five plain questions, an instant price range, then a real person helps you find the right technology.</Lead>
           <div className="mt-1.5 flex flex-col gap-3">
             {CONTACT.map((c) => (
-              <div key={c.label} className="flex items-center gap-3.5 rounded-2xl border border-solid border-line bg-surface px-4 py-3.5">
+              <a
+                key={c.label}
+                href={c.href}
+                {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="flex items-center gap-3.5 rounded-2xl border border-solid border-line bg-surface px-4 py-3.5 no-underline transition-colors hover:border-gold"
+              >
                 <Tile icon={c.icon} tone={c.tone} />
-                <span>
+                <span className="min-w-0">
                   <small className="text-[12.5px] text-muted">{c.label}</small>
-                  <b className="block select-all text-[15px] text-ink">{c.value}</b>
+                  <b className="block break-words text-[15px] text-ink">{c.value}</b>
                 </span>
-              </div>
+              </a>
             ))}
           </div>
-          <p className={SMALL}>Replies within [2] hours on Bangladesh business days.</p>
+          <p className={SMALL}>Replies within 2 hours on Bangladesh business days.</p>
         </div>
 
         <div id="cc" className="overflow-hidden rounded-[26px] border-2 border-solid border-ink bg-surface shadow-[8px_8px_0_var(--ink)] max-sm:shadow-[5px_5px_0_var(--ink)]">

@@ -3,6 +3,7 @@
 // Menu text and links: content/nav.ts. Colours/fonts: tailwind.config.ts (CSS variables, so day/night just works).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LogoMark } from '@/components/layout/LogoMark';
 import { NAV_MENUS, type NavMenu } from '@/config/nav';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
@@ -35,11 +36,7 @@ function dhakaTime() {
 function Logo() {
   return (
     <>
-      <svg width="38" height="22" viewBox="0 0 48 28" fill="none" aria-hidden="true" className="shrink-0">
-        <path d="M3 3h9a11 11 0 0 1 0 22H3z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M28 25V3l16 22V3" stroke="#23894D" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx="44" cy="3" r="3.4" fill="#FFB627" />
-      </svg>
+      <LogoMark size={36} />
       <b className="flex items-center font-mono text-[19px] font-bold tracking-[-0.04em]">
         devnear_
         <span aria-hidden="true" className="ml-0.5 inline-block h-5 w-2.5 bg-gold animate-blink motion-reduce:animate-none" />
@@ -225,7 +222,7 @@ export default function Navbar() {
         <symbol id="hamb" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
       </svg>
 
-      <header className="sticky top-[env(safe-area-inset-top,0px)] z-[60] border-0 border-b border-solid border-line bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] backdrop-blur-[14px] backdrop-saturate-[1.4] transition-colors duration-500">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-[60] border-0 border-b border-solid border-line bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] backdrop-blur-[14px] backdrop-saturate-[1.4] transition-[background-color,box-shadow] duration-500 [html[data-scrolled]_&]:shadow-[0_8px_24px_-18px_rgba(10,14,26,.45)]">
         <div className="relative mx-auto flex min-h-[74px] max-w-[1280px] items-center gap-[18px] px-6 max-sm:px-4">
           <a href="/" aria-label="DevNear home" className="flex shrink-0 items-center gap-2.5 text-ink no-underline">
             <Logo />
@@ -319,6 +316,7 @@ export default function Navbar() {
       {/* mobile drawer */}
       <aside
         id="dn-drawer"
+        data-lenis-prevent
         aria-label="Menu"
         aria-hidden={!drawer}
         className={cx(

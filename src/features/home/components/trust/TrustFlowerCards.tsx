@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon, cx } from '@/components/ui';
+import { LogoMark } from '@/components/layout/LogoMark';
 import { TRUST_CARDS } from '@/content/trust';
 
 // Four leaves around a centre: each leaf's two pointed tips run along a diagonal, one tip touching the centre.
@@ -17,16 +18,28 @@ const POSE = [
 ];
 
 export default function TrustFlowerCards() {
-  const [open, setOpen] = useState(false);
+  const [manual, setManual] = useState(false); // hover / focus / tap
+  const [inView, setInView] = useState(false); // scrolled into the middle of the screen
+  const open = manual || inView;
+  const setOpen = setManual;
   const root = useRef<HTMLDivElement>(null);
+
+  // the leaves open as the flower scrolls into view and fold back when it leaves
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '-18% 0px -18% 0px', threshold: [0.35] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // close when tapping outside on touch screens
   useEffect(() => {
-    if (!open) return;
+    if (!manual) return;
     const off = (e: PointerEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(false); };
     document.addEventListener('pointerdown', off);
     return () => document.removeEventListener('pointerdown', off);
-  }, [open]);
+  }, [manual]);
 
   const lastPointer = useRef<string>('mouse');
 
@@ -83,11 +96,7 @@ export default function TrustFlowerCards() {
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 z-[2] flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-solid border-line bg-bg shadow-soft transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(.2,.7,.2,1)] group-data-[open=true]:scale-[0.92] group-data-[open=true]:shadow-lift motion-reduce:transition-none max-sm:h-[54px] max-sm:w-[54px]"
       >
-        <svg width="34" height="20" viewBox="0 0 48 28" fill="none" className="text-ink max-sm:h-4 max-sm:w-7">
-          <path d="M3 3h9a11 11 0 0 1 0 22H3z" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
-          <path d="M28 25V3l16 22V3" stroke="#23894D" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
-          <circle cx="44" cy="3" r="3.4" fill="#FFB627" />
-        </svg>
+        <LogoMark size={40} className="h-10 w-10 max-sm:h-8 max-sm:w-8" />
         <span className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted max-sm:hidden">proof</span>
       </span>
     </div>
